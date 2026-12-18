@@ -140,10 +140,10 @@ async function startTabRegion(tab) {
   } catch (error) {
     if (tab.url?.startsWith('file:'))
       throw Error(
-        'Enable Allow access to file URLs in chrome://extensions → awe → Details, then try again. Or use the desktop screenshot shortcut.',
+        'Enable Allow access to file URLs in edge://extensions → awe → Details, then try again. Or use the desktop screenshot shortcut.',
       );
     throw Error(
-      'Chrome could not capture this tab. Use Ctrl + Shift + F8 in the running awe desktop app.',
+      'Microsoft Edge could not capture this tab. Use Ctrl + Shift + F8 in the running awe desktop app.',
     );
   }
   const [after] = await chrome.tabs.query({ active: true, windowId: tab.windowId });
