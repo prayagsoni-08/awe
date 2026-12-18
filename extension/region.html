@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>awe — Capture area</title>
+    <link rel="stylesheet" href="region.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="48.png" alt="" /><strong>awe</strong><span>PDF / tab capture</span>
+      </div>
+      <div class="controls">
+        <button id="whole" disabled title="Select the whole captured viewport">
+          Entire visible tab
+        </button>
+        <button id="cancel">Cancel</button>
+        <button id="save" disabled>Save to awe</button>
+      </div>
+    </header>
+    <div class="info">
+      <label for="title"
+        >Title <input id="title" type="text" maxlength="180" placeholder="Optional capture title"
+      /></label>
+      <p id="status" role="status">Loading captured tab…</p>
+      <span id="dims" aria-live="polite"></span>
+    </div>
+    <main id="surface" aria-label="Captured document">
+      <div
+        id="stage"
+        tabindex="0"
+        aria-label="Drag to select a region, or select the entire visible tab."
+      >
+        <img id="preview" alt="Captured tab preview" draggable="false" />
+        <div id="rect" hidden></div>
+      </div>
+    </main>
+    <footer>
+      Drag to select · Arrow keys move selection · Shift + arrows resize · Ctrl + A selects visible
+      tab · Enter saves · Esc cancels
+    </footer>
+    <script src="region.js"></script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+@font-face {
+  font-family: Round;
+  src: url(rounded.woff2);
+}
+@font-face {
+  font-family: Sans;
+  src: url(sans.woff2);
+}
+body {
+  color-scheme: light dark;
+  width: 282px;
+  margin: 0;
+  padding: 18px;
+  font:
+    14px Sans,
+    system-ui;
+  --accent: #79dfc6;
+  color: CanvasText;
+  background: Canvas;
+}
+header,
+button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  font: 36px Round;
+  letter-spacing: -2px;
+}
+small {
+  font: 12px Sans;
+  letter-spacing: normal;
+}
+button,
+input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #8886;
+  border-radius: 30px;
+  font: inherit;
+  padding: 11px 16px;
+  margin: 7px 0;
+  background: color-mix(in srgb, var(--accent) 12%, Canvas);
+  color: CanvasText;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+[data-mode='selection'],
+#save {
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow:
+    inset 0 2px 2px #fff6,
+    inset 0 -2px 2px #0002;
+}
+[hidden] {
+  display: none;
+}
+summary,
+p {
+  font-size: 13px;
+}
+summary {
+  padding: 6px;
+}
+body {
+  color-scheme: dark;
+  background: light-dark(#fafafa, #141416);
+  color: light-dark(#18181a, #fafafa);
+  --ink: black;
+}
+header {
+  font: 700 28px Sans;
+  justify-content: start;
+  gap: 6px;
+}
+header small {
+  margin-left: auto;
+}
+details {
+  border-top: 1px solid #8884;
+  padding-block: 6px;
+}
+label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#enabled,
+#color {
+  width: auto;
+  accent-color: var(--accent);
+  padding: 2px;
+}
+#color {
+  width: 44px;
+}

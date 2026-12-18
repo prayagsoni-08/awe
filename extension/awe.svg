@@ -1,0 +1,8 @@
+<svg viewBox="0 0 128 128" width="512" height="512" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="a" cx=".66" cy=".43" r=".62"><stop stop-color="#313813"/><stop offset=".46" stop-color="#75882b"/><stop offset=".8" stop-color="#b0dc2c"/><stop offset="1" stop-color="#e1ff65"/></radialGradient>
+<linearGradient id="b" x1="0" y1=".5" x2="1" y2=".8"><stop stop-color="#ecff59" stop-opacity="0"/><stop offset=".7" stop-color="#c6fa39" stop-opacity=".2"/><stop offset="1" stop-color="#384014"/></linearGradient>
+<linearGradient id="c" x2=".2" y2="1"><stop stop-color="white" stop-opacity=".72"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<path id="blob" d="M14 45C22 32 48 4 68 11C94 19 77 46 96 54C116 61 127 72 120 94C114 118 86 125 70 107C58 93 57 87 38 87C8 88 1 66 14 45Z"/>
+</defs><use xlink:href="#blob" fill="url(#a)"/><use xlink:href="#blob" fill="url(#b)" stroke="#dbff55" stroke-width="1.6"/>
+<path d="M21 52C35 31 63 6 72 24C73 28 60 29 49 39C28 55 17 68 21 52Z" fill="url(#c)"/></svg>

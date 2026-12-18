@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "awe",
+  "version": "1.0.0",
+  "description": "Save selections, articles and AI answers locally in awe.",
+  "permissions": ["storage", "contextMenus", "activeTab"],
+  "host_permissions": ["http://*/*", "https://*/*", "file:///*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "awe",
+    "default_icon": {
+      "16": "16.png",
+      "32": "32.png",
+      "48": "48.png",
+      "128": "128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["katex.min.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "save-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save selection to awe"
+    },
+    "capture-region": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Capture a PDF or visible tab area to awe"
+    }
+  },
+  "icons": {
+    "16": "16.png",
+    "32": "32.png",
+    "48": "48.png",
+    "128": "128.png"
+  }
+}

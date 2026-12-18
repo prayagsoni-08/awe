@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>awe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path
+          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+        />
+        <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+        <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"
+        />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </symbol>
+      <symbol id="i-trash-2" viewBox="0 0 24 24">
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+        <path d="M3 6h18" />
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+        <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+        <path d="m9 15 6-6" />
+      </symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      </symbol>
+      <symbol id="i-scan-line" viewBox="0 0 24 24">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+        <path d="M7 12h10" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="i-layout-grid" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M3 5h.01" />
+        <path d="M3 12h.01" />
+        <path d="M3 19h.01" />
+        <path d="M8 5h13" />
+        <path d="M8 12h13" />
+        <path d="M8 19h13" />
+      </symbol>
+      <symbol id="i-check-square" viewBox="0 0 24 24">
+        <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" />
+        <path d="m9 11 3 3L22 4" />
+      </symbol>
+      <symbol id="i-arrow-up-down" viewBox="0 0 24 24">
+        <path d="m21 16-4 4-4-4" />
+        <path d="M17 20V4" />
+        <path d="m3 8 4-4 4 4" />
+        <path d="M7 4v16" />
+      </symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+        />
+        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+        <path d="M10 9H8" />
+        <path d="M16 13H8" />
+        <path d="M16 17H8" />
+      </symbol>
+      <symbol id="i-code-xml" viewBox="0 0 24 24">
+        <path d="m18 16 4-4-4-4" />
+        <path d="m6 8-4 4 4 4" />
+        <path d="m14.5 4-5 16" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+        <path d="M2 12h20" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24">
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        />
+        <path d="m15 5 4 4" />
+      </symbol>
+      <symbol id="i-maximize" viewBox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+        <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+        <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+        <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+      </symbol>
+      <symbol id="i-external-link" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+        <path d="M10 5H3" />
+        <path d="M12 19H3" />
+        <path d="M14 3v4" />
+        <path d="M16 17v4" />
+        <path d="M21 12h-9" />
+        <path d="M21 19h-5" />
+        <path d="M21 5h-7" />
+        <path d="M8 10v4" />
+        <path d="M8 12H3" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-panel-left" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+      </symbol>
+      <symbol id="i-ellipsis" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 17v5" />
+        <path
+          d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+        />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </symbol>
+      <symbol id="i-folder-plus" viewBox="0 0 24 24">
+        <path
+          d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v6m-3-3h6"
+        />
+      </symbol>
+      <symbol id="i-folder-output" viewBox="0 0 24 24">
+        <path
+          d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 15h10m-3-3 3 3-3 3"
+        />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+    </svg>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <i class="gem"></i><strong>awe</strong
+          ><button id="sidebar-close" title="Collapse sidebar (Ctrl+B)">
+            <svg class="ic" aria-hidden="true"><use href="#i-panel-left" /></svg>
+          </button>
+        </div>
+        <nav>
+          <button class="nav-item active" data-view="all" title="All saved">
+            <svg class="ic" aria-hidden="true"><use href="#i-layers" /></svg
+            ><span>All saved</span></button
+          ><button class="nav-item" data-view="recent" title="Recent">
+            <svg class="ic" aria-hidden="true"><use href="#i-clock" /></svg
+            ><span>Recent</span></button
+          ><button class="nav-item" data-view="favorite" title="Favorites">
+            <svg class="ic" aria-hidden="true"><use href="#i-star" /></svg
+            ><span>Favorites</span></button
+          ><button class="nav-item" data-view="screenshot" title="Screenshots">
+            <svg class="ic" aria-hidden="true"><use href="#i-image" /></svg
+            ><span>Screenshots</span></button
+          ><button class="nav-item" data-view="trash" title="Trash">
+            <svg class="ic" aria-hidden="true"><use href="#i-trash-2" /></svg><span>Trash</span>
+          </button>
+          <button class="nav-item" id="open-settings" title="Settings">
+            <svg class="ic" aria-hidden="true"><use href="#i-settings" /></svg><span>Settings</span>
+          </button>
+        </nav>
+        <main class="main-area">
+          <div class="title-row">
+            <h1 id="page-title">All saved</h1>
+            <button id="new-group" title="New group" aria-label="New group">
+              <svg class="ic" aria-hidden="true"><use href="#i-folder-plus" /></svg>
+            </button>
+            <button id="select-mode" title="Select multiple items">
+              <svg class="ic" aria-hidden="true"><use href="#i-check-square" /></svg>
+            </button>
+            <div class="switch" hidden>
+              <button title="Grid" id="grid">
+                <svg class="ic" aria-hidden="true"><use href="#i-layout-grid" /></svg></button
+              ><button title="List" id="list">
+                <svg class="ic" aria-hidden="true"><use href="#i-list" /></svg>
+              </button>
+            </div>
+          </div>
+          <div id="bulk" hidden>
+            <label><input type="checkbox" id="all" /> Select all</label><span id="quantity"></span
+            ><button id="bulk-group" title="Move selected items to a group">
+              <svg class="ic"><use href="#i-folder" /></svg> Group</button
+            ><button id="restore">Restore</button><button id="remove"></button>
+          </div>
+          <div id="capture-list"></div>
+          <div id="empty-state">
+            <h3></h3>
+            <p></p>
+          </div>
+        </main>
+        <div id="sidebar-grip" role="separator" aria-label="Resize sidebar" tabindex="0"></div>
+      </aside>
+      <header class="workspace-header">
+        <button id="sidebar-open" title="Open sidebar (Ctrl+B)">
+          <svg class="ic" aria-hidden="true"><use href="#i-panel-left" /></svg></button
+        ><button id="global-search" title="Search (Ctrl+K)">
+          <svg class="ic" aria-hidden="true"><use href="#i-search" /></svg>
+        </button>
+        <div id="top-search" class="top-search" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-search" /></svg>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search everything…"
+            autocomplete="off"
+            aria-label="Search saved content"
+          />
+          <button
+            id="search-filters"
+            popovertarget="filter-menu"
+            title="Filter and sort results"
+            aria-label="Filter and sort results"
+          >
+            <svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal" /></svg>
+          </button>
+          <button id="search-close" title="Close search (Esc)" aria-label="Close search">
+            <svg class="ic" aria-hidden="true"><use href="#i-x" /></svg>
+          </button>
+          <div id="filter-menu" popover>
+            <h3>Filter results</h3>
+            <div class="filters">
+              <div id="chips"></div>
+              <select id="sort" aria-label="Sort">
+                <option>Newest</option>
+                <option>Oldest</option>
+                <option>Title</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <form id="capture-form">
+          <svg class="ic" aria-hidden="true"><use href="#i-link" /></svg
+          ><textarea
+            id="capture-content"
+            rows="1"
+            required
+            placeholder="Capture a link, note, or paste content…"
+          ></textarea>
+          <button type="button" id="save-clipboard" title="Save clipboard · Ctrl Alt S">
+            <svg class="ic" aria-hidden="true"><use href="#i-clipboard" /></svg>
+          </button>
+          <button type="button" id="capture-screen" title="Capture area · Ctrl Alt Shift S">
+            <svg class="ic" aria-hidden="true"><use href="#i-scan-line" /></svg>
+          </button>
+          <button class="primary-button" type="submit">
+            <svg class="ic" aria-hidden="true"><use href="#i-plus" /></svg> Capture
+          </button>
+          <div id="optional-fields">
+            <input id="capture-title" maxlength="180" placeholder="Optional title" /><input
+              id="capture-source"
+              type="url"
+              placeholder="Source URL"
+            /><input id="capture-tags" placeholder="Tags, comma separated" />
+          </div>
+        </form>
+      </header>
+      <div id="reader-empty">
+        <h2>Open a saved item</h2>
+        <p>Or capture something new.</p>
+      </div>
+      <div id="detail-modal" class="hidden">
+        <section class="detail-modal">
+          <div id="reader-toolbar" class="reader-toolbar">
+            <button id="prev" title="Previous">
+              <svg class="ic" aria-hidden="true"><use href="#i-arrow-left" /></svg></button
+            ><button id="next" title="Next">
+              <svg class="ic" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </button>
+            <button id="pin" title="Pin item">
+              <svg class="ic" aria-hidden="true"><use href="#i-pin" /></svg></button
+            ><button id="more" popovertarget="item-menu" title="Item actions">
+              <svg class="ic" aria-hidden="true"><use href="#i-ellipsis" /></svg>
+            </button>
+            <button id="close-detail" title="Close reader">
+              <svg class="ic" aria-hidden="true"><use href="#i-x" /></svg>
+            </button>
+            <div id="item-menu" popover>
+              <button id="view-button">
+                <svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal" /></svg> Reader
+                view</button
+              ><button id="detail-expand">
+                <svg class="ic" aria-hidden="true"><use href="#i-maximize" /></svg> Full screen</button
+              ><button id="copy-capture">
+                <svg class="ic" aria-hidden="true"><use href="#i-copy" /></svg> Copy</button
+              ><button id="open-source">
+                <svg class="ic" aria-hidden="true"><use href="#i-external-link" /></svg> Open source</button
+              ><button id="reader-rename">
+                <svg class="ic"><use href="#i-pencil" /></svg> Rename
+              </button>
+              <button id="reader-group">
+                <svg class="ic"><use href="#i-folder-output" /></svg> Move to group
+              </button>
+              <button id="reader-new-group">
+                <svg class="ic"><use href="#i-folder-plus" /></svg> New group with item
+              </button>
+              <button id="edit-capture">
+                <svg class="ic" aria-hidden="true"><use href="#i-pencil" /></svg> Edit</button
+              ><button id="detail-favorite">
+                <svg class="ic" aria-hidden="true"><use href="#i-star" /></svg
+                ><span>Favorite</span></button
+              ><button id="delete-capture">
+                <svg class="ic" aria-hidden="true"><use href="#i-trash-2" /></svg
+                ><span>Move to Trash</span>
+              </button>
+            </div>
+            <div id="view" popover>
+              <div class="presets">
+                <button id="default">Default</button><button id="wide">Wide</button>
+              </div>
+              <label
+                >Target width <output id="width-out"></output
+                ><input type="range" id="width" min="440" max="1600" step="20"
+              /></label>
+              <label
+                >Font size <output id="size-out"></output
+                ><input type="range" id="size" min="14" max="28"
+              /></label>
+              <label
+                >Line height <output id="leading-out"></output
+                ><input type="range" id="leading" min="1.2" max="2.4" step=".05"
+              /></label>
+              <div class="zoom">
+                <button id="zoom-out" aria-label="Zoom out">−</button
+                ><button id="zoom-level" title="Reset zoom">100%</button
+                ><button id="zoom-in" aria-label="Zoom in">+</button>
+              </div>
+              <small>Ctrl + / − · Ctrl 0 resets zoom</small>
+              <label><input type="checkbox" id="metadata" /> Show capture date and details</label>
+              <button id="reset">Reset view</button>
+            </div>
+          </div>
+
+          <div class="modal-header">
+            <h2 id="detail-title"></h2>
+          </div>
+          <div id="detail-meta" class="detail-meta"></div>
+          <div
+            id="detail-image-viewport"
+            class="detail-image-viewport hidden"
+            tabindex="0"
+            aria-label="Saved screenshot"
+          >
+            <img id="detail-image" class="detail-image" alt="Saved screenshot" />
+          </div>
+          <article
+            id="detail-content"
+            class="detail-content"
+            tabindex="0"
+            aria-label="Saved content"
+          ></article>
+          <form id="detail-edit-form" class="detail-edit-form hidden">
+            <label>Title<input id="edit-title" maxlength="180" /></label>
+            <label id="edit-content-label"
+              >Content <small>Changing text replaces rich formatting.</small
+              ><textarea id="edit-content" rows="9"></textarea>
+            </label>
+            <label>Source URL<input id="edit-source" type="url" /></label>
+            <label>Tags<input id="edit-tags" placeholder="Separate tags with commas" /></label>
+            <div class="edit-actions">
+              <button class="primary-button" type="submit">Save changes</button
+              ><button class="secondary-button" id="cancel-edit" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <div id="detail-actions" hidden></div>
+        </section>
+      </div>
+    </div>
+    <div id="row-menu" popover aria-label="Library actions"></div>
+    <dialog id="organize-dialog" aria-labelledby="organize-title">
+      <form id="organize-form">
+        <h2 id="organize-title"></h2>
+        <p id="organize-description"></p>
+        <label id="organize-name-label"
+          >Name<input id="organize-name" maxlength="100" autocomplete="off"
+        /></label>
+        <label id="organize-destination-label"
+          >Group<select id="organize-destination"></select
+        ></label>
+        <p id="organize-error" role="alert"></p>
+        <div class="organize-actions">
+          <button type="button" id="organize-cancel">Cancel</button
+          ><button class="primary-button" type="submit" id="organize-submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="modal-backdrop hidden" id="settings-modal">
+      <section
+        class="settings-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <button class="icon-button close-button" id="close-settings" aria-label="Close">×</button>
+        </div>
+        <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+          <button class="active" role="tab" aria-selected="true" data-settings="appearance">
+            <svg class="ic"><use href="#i-settings" /></svg>Appearance
+          </button>
+          <button role="tab" aria-selected="false" data-settings="reader">
+            <svg class="ic"><use href="#i-file-text" /></svg>Reader
+          </button>
+          <button role="tab" aria-selected="false" data-settings="browser">
+            <svg class="ic"><use href="#i-link" /></svg>Browser
+          </button>
+          <button role="tab" aria-selected="false" data-settings="storage">
+            <svg class="ic"><use href="#i-layers" /></svg>Storage
+          </button>
+          <button role="tab" aria-selected="false" data-settings="shortcuts">
+            <svg class="ic"><use href="#i-clock" /></svg>Shortcuts
+          </button>
+        </div>
+        <div class="settings-body">
+          <div class="settings-page" data-page="appearance" role="tabpanel">
+            <div class="settings-block">
+              <div class="setting-row">
+                <div>
+                  <h3>Theme</h3>
+                  <p>Choose how awe looks.</p>
+                </div>
+                <select id="theme" aria-label="Theme">
+                  <option value="system">System</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+            </div>
+            <div class="settings-block">
+              <h3>Accent &amp; jelly color</h3>
+              <p>Logo, controls, sidebar and capture/search bars share this color.</p>
+              <div id="palette">
+                <label>Custom <input type="color" id="accent" /></label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h3>Jelly intensity</h3>
+                  <p>Adjust the colored glass finish.</p>
+                </div>
+                <input
+                  id="jelly-strength"
+                  type="range"
+                  min="5"
+                  max="45"
+                  value="18"
+                  aria-label="Jelly intensity"
+                />
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h3>Pointer effect</h3>
+                  <p>Subtle highlights follow the cursor.</p>
+                </div>
+                <label class="toggle"
+                  ><input type="checkbox" id="jelly-motion" checked /> Enable</label
+                >
+              </div>
+            </div>
+            <div class="settings-block appearance-preview">
+              <div class="mini-brand"><strong>Live preview</strong></div>
+              <div class="preview-controls">
+                <span class="preview-bar">Capture a note…</span
+                ><span class="preview-primary">Capture</span>
+              </div>
+            </div>
+          </div>
+          <div class="settings-page" data-page="reader" role="tabpanel" hidden>
+            <div class="settings-block">
+              <h3>Reading surface</h3>
+              <p>Choose a background for saved notes and full-screen reading.</p>
+              <div class="setting-row">
+                <label for="reader-theme">Background theme</label
+                ><select id="reader-theme">
+                  <option value="default">Match app theme</option>
+                  <option value="tinted">Accent tint</option>
+                  <option value="custom">Custom color</option></select
+                ><input
+                  id="reader-color"
+                  type="color"
+                  aria-label="Custom reader background"
+                  value="#171719"
+                />
+              </div>
+              <div class="setting-row">
+                <label for="reader-boundary">Content boundary</label
+                ><input type="checkbox" id="reader-boundary" checked />
+              </div>
+            </div>
+            <div class="settings-block">
+              <h3>Background image</h3>
+              <p>Image is saved locally. Adjust its visibility for legibility.</p>
+              <div id="background-preview">
+                <div>
+                  <b>Reading preview</b>
+                  <p>Probability and logic notes</p>
+                  <span> P(A ∩ B) = P(A) × P(B) </span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <button class="secondary-button" id="upload-background">Choose image</button
+                ><button class="secondary-button" id="remove-background">Remove image</button>
+              </div>
+              <div class="setting-row">
+                <label for="image-opacity">Image visibility</label
+                ><input type="range" id="image-opacity" min="0" max="65" value="20" />
+              </div>
+              <small id="background-feedback" role="status"></small>
+            </div>
+          </div>
+          <div class="settings-page" data-page="browser" role="tabpanel" hidden>
+            <div class="settings-block">
+              <h3>Connect browser extension</h3>
+              <p>
+                In Chrome, open chrome://extensions, enable Developer mode and choose Load unpacked.
+                Select this folder:
+              </p>
+              <p class="path-text" id="extension-path">Loading…</p>
+              <button class="secondary-button" id="copy-extension-path">
+                Copy extension folder path
+              </button>
+              <p>Paste the connection token into the awe extension popup.</p>
+              <button class="secondary-button" id="copy-token">Copy connection token</button
+              ><small id="token-feedback"></small>
+            </div>
+            <div class="settings-block">
+              <h3>Browser capture</h3>
+              <p>
+                For editable, searchable notes use Save selection. PDFs: open the extension and
+                select Capture PDF / tab area, or copy selected text and use the global clipboard
+                shortcut. For pixel-accurate formulas or diagrams select a fully visible region and
+                choose Save visible selection visually from the extension or right-click menu.
+                Customize the floating Save to awe button in the extension.
+              </p>
+            </div>
+          </div>
+          <div class="settings-page" data-page="storage" role="tabpanel" hidden>
+            <div class="settings-block">
+              <h3>Local storage</h3>
+              <p id="data-path" class="path-text">Loading…</p>
+              <button class="secondary-button" id="open-folder">Open data folder</button>
+            </div>
+            <div class="settings-block">
+              <h3>Backup</h3>
+              <p>
+                Create a local database backup. Copy the data folder to include screenshots and your
+                reading background.
+              </p>
+              <button class="secondary-button" id="create-backup">Create backup</button
+              ><small id="backup-feedback"></small>
+            </div>
+          </div>
+          <div class="settings-page" data-page="shortcuts" role="tabpanel" hidden>
+            <div class="settings-block">
+              <h3>Keyboard shortcuts</h3>
+              <div class="shortcut-row"><span>Toggle sidebar</span><kbd>Ctrl + B</kbd></div>
+              <div class="shortcut-row"><span>Search</span><kbd>Ctrl + K</kbd></div>
+              <div class="shortcut-row"><span>Quick capture</span><kbd>Ctrl + Shift + N</kbd></div>
+              <div class="shortcut-row">
+                <span>Save clipboard <small data-hotkey="clipboard"></small></span
+                ><kbd>Ctrl + Alt + S</kbd>
+              </div>
+              <div class="shortcut-row">
+                <span>Capture an area <small data-hotkey="screenshot"></small></span
+                ><kbd>Ctrl + Alt + Shift + S</kbd>
+              </div>
+              <div class="shortcut-row">
+                <span>Alternate area capture <small data-hotkey="screenshotAlt"></small></span
+                ><kbd>Ctrl + Shift + F8</kbd>
+              </div>
+              <div class="shortcut-row">
+                <span>Alternate clipboard save <small data-hotkey="clipboardAlt"></small></span
+                ><kbd>Ctrl + Shift + F9</kbd>
+              </div>
+              <div class="shortcut-row">
+                <span>Scroll reader</span><kbd>↑ / ↓ · PgUp / PgDn</kbd>
+              </div>
+              <div class="shortcut-row">
+                <span>Previous / next saved item</span><kbd>← / →</kbd>
+              </div>
+              <div class="shortcut-row"><span>Top / bottom of page</span><kbd>Home / End</kbd></div>
+              <div class="shortcut-row">
+                <span>Page down / up</span><kbd>Space / Shift + Space</kbd>
+              </div>
+              <div class="shortcut-row"><span>Full screen</span><kbd>F11</kbd></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

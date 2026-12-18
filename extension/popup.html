@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>awe</title
+  ><link rel="stylesheet" href="popup.css" />
+  <header><img width="34" src="48.png" alt="" /> awe <small id="state">Checking…</small></header>
+  <button data-mode="selection">
+    Save selection <small id="selection-key">Alt Shift S</small>
+  </button>
+  <button data-mode="visual" title="The entire selection must be visible in this tab">
+    Save visible selection visually
+  </button>
+  <button data-mode="region">
+    Capture PDF / tab area <small id="region-key">Alt Shift R</small>
+  </button>
+  <p id="pdf-hint" hidden>
+    For native PDFs, crop the visible document or copy selected text with Ctrl+C, then Ctrl+Alt+S in
+    awe.
+  </p>
+  <button data-mode="page">Save readable page</button>
+  <button data-mode="answer" hidden>Save answer</button>
+  <p id="status" role="status"></p>
+  <details>
+    <summary>Desktop connection</summary>
+    <input
+      type="password"
+      id="token"
+      placeholder="Token from awe settings"
+      aria-label="Connection token"
+    />
+    <button id="save">Connect</button><button id="check">Check connection</button>
+  </details>
+  <details>
+    <summary>Selection button</summary>
+    <label><input id="enabled" type="checkbox" checked /> Show near selected text</label
+    ><input id="label" aria-label="Button text" maxlength="32" placeholder="Save to awe" /><label
+      >Button color <input id="color" type="color" value="#79dfc6" /></label
+    ><button id="reset">Use defaults</button>
+  </details>
+  <script src="popup.js"></script>
+</html>

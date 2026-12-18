@@ -1,0 +1,40 @@
+{
+  "name": "awe",
+  "productName": "awe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small local library for saving and finding useful information",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "check": "node scripts/check.cjs",
+    "postinstall": "electron-rebuild -f -w better-sqlite3",
+    "test": "node scripts/test.cjs",
+    "dist:win": "node scripts/build-windows.cjs"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "4.2.1",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
+    "jsdom": "31.3.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prayagsoni-08/awe.git"
+  },
+  "overrides": {
+    "tar": "8.1.9",
+    "node-gyp": "13.2.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Prayag Soni"
+  }
+}
