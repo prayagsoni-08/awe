@@ -124,7 +124,7 @@ if (chrome.commands?.getAll)
       ]) {
         const c = commands.find((x) => x.name === name);
         $(id).textContent = c?.shortcut || 'Set shortcut';
-        if (!c?.shortcut) $(id).title = 'Configure in chrome://extensions/shortcuts';
+        if (!c?.shortcut) $(id).title = 'Configure in edge://extensions/shortcuts';
       }
     })
     .catch(() => {});
